@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1F3D2B"/>
+<g transform="translate(14.4 14.4) scale(0.6)"><clipPath id="kf"><rect x="9.6" y="0" width="46.4" height="56"/></clipPath>
+<rect width="10.4" height="56" fill="#FFFFFF"/>
+<g clip-path="url(#kf)" stroke="#FFFFFF" stroke-width="11" fill="none"><line x1="8" y1="34" x2="38" y2="9"/><line x1="17" y1="23" x2="50" y2="60"/></g>
+<polyline points="19,5.5 40.5,5.5 40.5,27" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="miter" stroke-linecap="butt"/></g></svg>
