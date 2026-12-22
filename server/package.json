@@ -1,0 +1,9 @@
+{
+  "name": "ehk-contact-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tiny endpoint that emails the website enquiry form. Optional.",
+  "scripts": { "start": "node contact-server.mjs" },
+  "dependencies": { "nodemailer": "^6.9.14" }
+}

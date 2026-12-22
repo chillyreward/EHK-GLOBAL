@@ -38,7 +38,7 @@ const config: Config = {
       },
       fontSize: {
         // Fluid display sizes. Tight leading for large serif.
-        "display-xl": ["clamp(3.1rem, 8.4vw, 8rem)", { lineHeight: "0.98", letterSpacing: "-0.02em" }],
+        "display-xl": ["clamp(3.1rem, min(8.4vw, 14.5vh), 8rem)", { lineHeight: "0.98", letterSpacing: "-0.02em" }],
         "display-lg": ["clamp(2.4rem, 5.4vw, 4.75rem)", { lineHeight: "1.02", letterSpacing: "-0.018em" }],
         "display-md": ["clamp(1.9rem, 3.6vw, 3rem)", { lineHeight: "1.08", letterSpacing: "-0.014em" }],
         "display-sm": ["clamp(1.5rem, 2.4vw, 2rem)", { lineHeight: "1.15", letterSpacing: "-0.01em" }],
