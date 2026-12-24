@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EhkMark } from "./ehk-mark";
+import { EhkLogo, EhkMark } from "./ehk-mark";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
 
@@ -11,6 +11,7 @@ export function Footer() {
       <div className="wrap relative z-10 pb-12 pt-20 md:pt-28">
         <div className="grid gap-14 md:grid-cols-12">
           <div className="md:col-span-5">
+            <EhkLogo className="mb-10 block w-[14rem] text-white" />
             <p className="max-w-sm font-serif text-3xl leading-tight text-white md:text-4xl">
               Global thinking.
               <br />
