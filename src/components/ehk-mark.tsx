@@ -2,7 +2,6 @@ import { useId } from "react";
 
 /** The EHK mark: E, H and a K whose upper stroke is an arrow. Inherits text colour. */
 export function EhkMark({ className, title }: { className?: string; title?: string }) {
-  const id = `k${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   return (
     <svg
       viewBox="0 0 148 56"
@@ -13,6 +12,43 @@ export function EhkMark({ className, title }: { className?: string; title?: stri
       aria-hidden={title ? undefined : true}
       focusable="false"
     >
+      <EhkMarkShapes />
+    </svg>
+  );
+}
+
+/**
+ * The full logo, option 25 "Arrow-K Classic": the mark, one rule, then GLOBAL SOLUTIONS.
+ * Use it where it can be at least about 12rem wide so the wording stays readable;
+ * at smaller sizes use EhkMark on its own.
+ */
+export function EhkLogo({ className, title = "EHK Global Solutions" }: { className?: string; title?: string }) {
+  return (
+    <svg viewBox="0 0 214 104" className={className} role="img" aria-label={title} focusable="false" overflow="visible">
+      <EhkMarkShapes />
+      <rect y="74" width="140" height="2.6" fill="currentColor" />
+      <text x="0" y="101" fill="currentColor" fontWeight="700" fontSize="10.4" letterSpacing="6.1">
+        GLOBAL SOLUTIONS
+      </text>
+    </svg>
+  );
+}
+
+/** The arrow from the K, drawn as a small icon for links and buttons. */
+export function ArrowMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" className={className} fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
+      <path d="M3 13 13 3" />
+      <path d="M5 3h8v8" />
+    </svg>
+  );
+}
+
+/** The mark's shapes in a 148 x 56 box, filled with the current text colour. */
+function EhkMarkShapes() {
+  const id = `k${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+  return (
+    <g fill="currentColor">
       {/* E */}
       <rect width="10" height="56" />
       <rect width="32" height="10" />
@@ -43,16 +79,6 @@ export function EhkMark({ className, title }: { className?: string; title?: stri
           strokeLinecap="butt"
         />
       </g>
-    </svg>
-  );
-}
-
-/** The arrow from the K, drawn as a small icon for links and buttons. */
-export function ArrowMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 16 16" className={className} fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
-      <path d="M3 13 13 3" />
-      <path d="M5 3h8v8" />
-    </svg>
+    </g>
   );
 }

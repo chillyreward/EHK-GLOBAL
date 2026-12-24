@@ -76,7 +76,10 @@ export function Header() {
       <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${bar} ${tone} ${overHero ? "on-dark" : ""}`}>
         <div className="wrap flex h-[4.5rem] items-center justify-between">
           <Link href="/" className="flex items-center gap-4" aria-label="EHK Global Solutions, home">
-            <EhkMark className="h-[1.55rem] w-auto" />
+            <span className="flex flex-col gap-[5px]">
+              <EhkMark className="h-[1.45rem] w-auto" />
+              <span className="block h-[2px] w-[3.6rem] bg-current" aria-hidden="true" />
+            </span>
             <span className={`hidden h-6 w-px sm:block ${overHero ? "bg-white/35" : "bg-green-700/25"}`} aria-hidden="true" />
             <span className="hidden text-[0.7rem] font-semibold leading-tight tracking-[0.22em] sm:block">
               GLOBAL

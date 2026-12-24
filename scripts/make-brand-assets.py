@@ -36,14 +36,14 @@ def k_glyph(fill: str, cid: str) -> str:
 <polyline points="19,5.5 40.5,5.5 40.5,27" fill="none" stroke="{fill}" stroke-width="11" stroke-linejoin="miter" stroke-linecap="butt"/>'''
 
 
-def lockup(fg: str, bg: str | None, sub_opacity: float = 0.85) -> str:
-    bgrect = f'<rect x="-18" y="-18" width="306" height="178" fill="{bg}"/>' if bg else ""
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -18 306 178" role="img" aria-label="EHK Global Solutions">{bgrect}
-<rect width="270" height="2.2" fill="{fg}"/>
-<g transform="translate(61 24)">{mark(fg, "k")}</g>
-<text x="135" y="112" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="10.5" letter-spacing="5.6" fill="{fg}">GLOBAL SOLUTIONS</text>
-<text x="135" y="128" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="400" font-size="6.6" letter-spacing="3.8" fill="{fg}" fill-opacity="{sub_opacity}">MANAGEMENT CONSULTING</text>
-<rect y="140" width="270" height="2.2" fill="{fg}"/></svg>'''
+def lockup(fg: str, bg: str | None) -> str:
+    """Logo 25, "Arrow-K Classic" (the option the client chose): the EHK mark,
+    one rule underneath, then GLOBAL SOLUTIONS in spaced capitals, left-aligned."""
+    bgrect = f'<rect x="-22" y="-22" width="232" height="146" fill="{bg}"/>' if bg else ""
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="-22 -22 232 146" role="img" aria-label="EHK Global Solutions">{bgrect}
+{mark(fg, "k")}
+<rect y="74" width="140" height="2.6" fill="{fg}"/>
+<text x="0" y="101" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="10.4" letter-spacing="6.1" fill="{fg}">GLOBAL SOLUTIONS</text></svg>'''
 
 
 # Standalone logos for dad, print and social profiles
@@ -80,8 +80,8 @@ tmp.rmdir()
 (BRAND / "_icon-square.svg").unlink()
 
 # Logo PNGs (transparent), handy for email signatures and documents
-for name in ("green", "white", "on-green"):
-    render(BRAND / f"ehk-logo-{name}.svg", BRAND / f"ehk-logo-{name}.png", 1800, int(1800 * 178 / 306))
+for name in ("green", "white", "on-green", "black"):
+    render(BRAND / f"ehk-logo-{name}.svg", BRAND / f"ehk-logo-{name}.png", 1800, int(1800 * 146 / 232))
 
 # Share image 1200 x 630: toned hero photo with a green wash, mark, name.
 hero = (PUB / "images" / "hero-1920.webp")
@@ -95,8 +95,8 @@ og = f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/
 <image href="data:image/jpeg;base64,{b64}" width="1200" height="630" preserveAspectRatio="xMidYMid slice"/>
 <rect width="1200" height="630" fill="url(#w)"/>
 <g transform="translate(84 96) scale(1.55)">{mark(WHITE, "kog")}</g>
-<text x="84" y="288" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="9" fill="{WHITE}">GLOBAL SOLUTIONS</text>
-<text x="84" y="324" font-family="Helvetica, Arial, sans-serif" font-size="15" letter-spacing="6" fill="{STEEL}">MANAGEMENT CONSULTING</text>
+<rect x="84" y="211" width="217" height="4" fill="{WHITE}"/>
+<text x="84" y="252" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="16" letter-spacing="9.4" fill="{WHITE}">GLOBAL SOLUTIONS</text>
 <rect x="84" y="372" width="64" height="3" fill="{STEEL}"/>
 <text x="84" y="450" font-family="Georgia, 'Times New Roman', serif" font-size="58" fill="{WHITE}">Transforming Organisations.</text>
 <text x="84" y="516" font-family="Georgia, 'Times New Roman', serif" font-size="58" fill="{WHITE}">Empowering Leaders.</text>
